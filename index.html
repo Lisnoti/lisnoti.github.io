@@ -83,7 +83,7 @@ try {
 			<a class="button action" href="#get">Get Lisnoti</a>
 		</div>
 		<p class="small">
-			Version 2.006 · regular, italic, bold and bold italic ·
+			Version 2.007 · regular, italic, bold and bold italic ·
 			free under the <a href="https://openfontlicense.org/">SIL Open Font Licence</a>
 		</p>
 		<div class="other-font">
@@ -222,6 +222,23 @@ try {
 				if you don’t want that. The package’s documentation,
 				<a href="https://mirrors.ctan.org/fonts/lisnoti/lisnoti.pdf">lisnoti.pdf</a>, has a specimen and more detail.
 			</p>
+			<h3>Footnotes and other small text</h3>
+			<p class="small">
+				The lisnoti package also contains Lisnoti Caption, a version of Lisnoti for footnotes and other
+				small text. Its strokes are a little heavier and its letters a little wider and further apart, which
+				means its weight looks consistent with the larger text around it. To set small text in Lisnoti Caption
+				automatically, replace the <code>\setmainfont{Lisnoti}</code> and <code>\setsansfont{Lisnoti}</code> lines
+				with the following.
+			</p>
+			<pre class="snippet">
+<code>\usepackage{lisnoti}</code>
+			</pre>
+			<ul class="small">
+				<li>Text smaller than 9.5 point, such as footnotes, is then set in Lisnoti Caption and all other text in Lisnoti.</li>
+				<li>In a 12 point document footnotes are 10 point, so use <code>\usepackage[caption=10.5]{lisnoti}</code>.</li>
+				<li><code>\usepackage[nocaption]{lisnoti}</code> sets Lisnoti at every size.</li>
+				<li>Maths is not affected &ndash; an equation in a footnote is set in Lisnoti.</li>
+			</ul>
 		</div>
 	</div>
 </section>
