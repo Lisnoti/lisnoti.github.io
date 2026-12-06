@@ -372,7 +372,7 @@ window.addEventListener('DOMContentLoaded', function equations() {
 	if (!grid) return;
 	const list = [
 		['Quadratic formula', String.raw`x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}`],
-		['Gaussian integral', String.raw`\int_{-\infty}^{\infty} \! e^{-x^2}\,\mathrm{d}x = \sqrt{\pi}`],
+		['Gaussian integral', String.raw`\int_{-\infty}^{+\infty} \! e^{-x^2}\,\mathrm{d}x = \sqrt{\pi}`],
 		['Maxwell', String.raw`\nabla \times \mathbf{B} = \mu_0 \mathbf{J} + \mu_0 \varepsilon_0 \frac{\partial \mathbf{E}}{\partial t}`],
 		['Bayes', String.raw`\mathrm{P}(A \mid B) = \frac{\mathrm{P}(B \mid A)\,\mathrm{P}(A)}{\mathrm{P}(B)}`],
 		['Limit', String.raw`\lim_{n \to \infty} \left( 1 + \frac{1}{n} \right)^{n} = e`],
