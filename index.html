@@ -204,41 +204,39 @@ try {
 		</p>
 		<div class="latex-tip" id="latex-setup">
 			<h3>LuaLaTeX or XeLaTeX</h3>
-			<p class="small">With Lisnoti installed, use the following at the start of your LaTeX document to set the math font to Lisnoti.</p>
-			<pre class="snippet">
-<code>\usepackage{unicode-math}
-\setmainfont{Lisnoti}
-\setsansfont{Lisnoti}
+			<p class="small">With the <a href="#using-lisnoti-with-latex">lisnoti package</a> installed, use the following at the start of your LaTeX document.</p>
+			<div class="copyable">
+				<pre class="snippet">
+<code>\usepackage{lisnoti}
+\usepackage{unicode-math}
 \setmathfont{Lisnoti}
 \setmathfont{Lisnoti Bold}[version=bold]
 \setmathfont{Lisnoti}[range=\mathcal, StylisticSet=1]</code></pre>
+				<button type="button" class="copy">Copy</button>
+			</div>
 			<ul class="small">
-				<li>If you use <code>amsmath</code>, load it <em>before</em> these lines.</li>
-				<li>The <code>[version=bold]</code> line makes <code>\boldmath</code> and <code>\mathversion{bold}</code> work.</li>
-				<li>The <code>[range=\mathcal, StylisticSet=1]</code> line gives <code>\mathcal</code> its standard calligraphic capitals.</li>
-				<li>The order matters: the <code>\mathcal</code> line <em>must</em> come after the bold version line.</li>
-			</ul>
-			<p class="small">
-				The second and third lines set the main and sans serif fonts to Lisnoti &ndash; delete them
-				if you don’t want that. The package’s documentation,
-				<a href="https://mirrors.ctan.org/fonts/lisnoti/lisnoti.pdf">lisnoti.pdf</a>, has a specimen and more detail.
-			</p>
-			<h3>Footnotes and other small text</h3>
-			<p class="small">
-				The lisnoti package also contains Lisnoti Caption, a version of Lisnoti for footnotes and other
-				small text. Its strokes are a little heavier and its letters a little wider and further apart, which
-				means its weight looks consistent with the larger text around it. To set small text in Lisnoti Caption
-				automatically, replace the <code>\setmainfont{Lisnoti}</code> and <code>\setsansfont{Lisnoti}</code> lines
-				with the following.
-			</p>
-			<pre class="snippet">
-<code>\usepackage{lisnoti}</code></pre>
-			<ul class="small">
-				<li>Text smaller than 9.5 point, such as footnotes, is then set in Lisnoti Caption and all other text in Lisnoti.</li>
+				<li><code>\usepackage{lisnoti}</code> sets Lisnoti as the main and sans serif font. Text smaller than 9.5 point, such as footnotes, is set in Lisnoti Caption.</li>
 				<li>In a 12 point document footnotes are 10 point, so use <code>\usepackage[caption=10.5]{lisnoti}</code>.</li>
 				<li><code>\usepackage[nocaption]{lisnoti}</code> sets Lisnoti at every size.</li>
-				<li>Maths is not affected &ndash; an equation in a footnote is set in Lisnoti.</li>
+				<li>Maths is always set in Lisnoti, including in footnotes.</li>
+				<li>If you use <code>amsmath</code>, load it <em>before</em> <code>unicode-math</code>.</li>
+				<li>The <code>[version=bold]</code> line makes <code>\boldmath</code> and <code>\mathversion{bold}</code> work.</li>
+				<li>The <code>[range=\mathcal, StylisticSet=1]</code> line ensures standard behaviour for <code>\mathcal</code>, i.e. calligraphic capitals.</li>
+				<li>The order of the <code>\setmathfont</code> lines matters &ndash; the <code>\mathcal, StylisticSet</code> line <em>must</em> follow the bold version line.</li>
 			</ul>
+			<p class="small">
+				You can also simply install the fonts as in <a href="#install-it">1</a>. In that case use
+				<code>\setmainfont{Lisnoti}</code> and <code>\setsansfont{Lisnoti}</code> in place of
+				<code>\usepackage{lisnoti}</code>. Lisnoti Caption is then not used.
+			</p>
+			<p class="small">
+				Lisnoti Caption is a version of Lisnoti for footnotes and other small text. Its strokes are a little
+				heavier and its letters a little wider and further apart, which means its weight looks consistent with
+				the larger text around it.
+			</p>
+			<p class="small">
+				See <a href="https://mirrors.ctan.org/fonts/lisnoti/lisnoti.pdf">lisnoti.pdf</a> for a specimen and more detail.
+			</p>
 		</div>
 	</div>
 </section>
@@ -315,7 +313,7 @@ try {
 						<code>miktex packages install lisnoti</code>.
 					</li>
 				</ul>
-				<p>Or simply install the fonts <a href="#install-it">locally as in 1</a> and the LaTeX commands will find them.</p>
+				<p>Or simply install the fonts <a href="#install-it">locally as in 1</a>, which needs slightly different LaTeX commands.</p>
 				<p class="small">
 					Lisnoti needs LuaLaTeX or XeLaTeX. See <a href="#latex-setup">Equations</a> for the
 					LaTeX commands required at the start of your document.
