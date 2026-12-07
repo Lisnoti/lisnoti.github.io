@@ -368,7 +368,7 @@ function fontWatch(family, before) {
 // ---- Equations ----
 
 window.addEventListener('DOMContentLoaded', function equations() {
-	const grid = $('#equations');
+	const grid = $('#equations-grid');
 	if (!grid) return;
 	const list = [
 		['Quadratic formula', String.raw`x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}`],
