@@ -83,7 +83,7 @@ try {
 			<a class="button action" href="#get">Get Lisnoti</a>
 		</div>
 		<p class="small">
-			Version 2.010 · regular, italic, bold and bold italic ·
+			Version 2.011 · regular, italic, bold and bold italic ·
 			free under the <a href="https://openfontlicense.org/">SIL Open Font Licence</a>
 		</p>
 		<div class="other-font">
@@ -218,14 +218,15 @@ try {
 				<li><code>\usepackage{lisnoti}</code> sets Lisnoti as the main and sans serif font. Text smaller than 9.5 point, such as footnotes, is set in Lisnoti Caption.</li>
 				<li>In a 12 point document footnotes are 10 point, so use <code>\usepackage[caption=10.5]{lisnoti}</code>.</li>
 				<li><code>\usepackage[nocaption]{lisnoti}</code> sets Lisnoti at every size.</li>
-				<li>Math is always set in Lisnoti.</li>
+				<li>Math is always set in Lisnoti, including in footnotes.</li>
 				<li>If you use <code>amsmath</code>, load it <em>before</em> <code>unicode-math</code>.</li>
 				<li>The <code>[version=bold]</code> line makes <code>\boldmath</code> and <code>\mathversion{bold}</code> work.</li>
 				<li>The <code>[range=\mathcal, StylisticSet=1]</code> line ensures standard behaviour for <code>\mathcal</code>, i.e. calligraphic capitals.</li>
 				<li>The order of the <code>\setmathfont</code> lines matters &ndash; the <code>\mathcal, StylisticSet</code> line <em>must</em> follow the bold version line.</li>
+				<li>For upright integral signs in place of the default slanted ones, add <code>StylisticSet=2</code> to the first two <code>\setmathfont</code> lines, i.e. <code>\setmathfont{Lisnoti}[StylisticSet=2]</code> and <code>\setmathfont{Lisnoti Bold}[version=bold, StylisticSet=2]</code>.</li>
 			</ul>
 			<p class="small">
-				You can also simply install the fonts per <a href="#install-it">item 1</a> of Get Lisnoti below. In that case use
+				You can also simply install the fonts as in <a href="#install-it">item 1</a> of Get Lisnoti below. In that case use
 				<code>\setmainfont{Lisnoti}</code> and <code>\setsansfont{Lisnoti}</code> in place of
 				<code>\usepackage{lisnoti}</code>. Lisnoti Caption is then not used.
 			</p>
