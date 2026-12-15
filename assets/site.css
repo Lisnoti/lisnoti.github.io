@@ -651,6 +651,33 @@ button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visib
    keep their own size. */
 .tips .card p { font-size: var(--fs-small); }
 
+/* Lisnoti Caption, a small addition under the ways to get Lisnoti: a heading the size of the
+   text, small prose, and cards with small headings and prose. */
+.caption-font { font-family: 'Lisnoti Caption', Lisnoti, sans-serif; }
+.caption-addon { margin-top: 2rem; }
+.caption-addon > h3, .caption-addon .card h3 { font-size: var(--fs-body); margin: 0 0 .5rem; }
+
+/* Its demonstration: a line of text at full size with a footnote under it at 70% of that size,
+   which is 8.4 point under 12 point text. The buttons change the font of the footnote only. */
+.caption-demo {
+	background: var(--paper);
+	border: 1px solid var(--line);
+	margin-bottom: 1rem;
+	max-width: 44rem;
+}
+.caption-page { padding: 1.25rem 1.25rem 1rem; font-size: var(--fs-body); color: var(--ink); }
+.caption-page p { margin: 0; }
+.caption-page sup { font-size: .7em; line-height: 0; }
+.caption-page .caption-note {
+	font-size: .7em;
+	margin-top: .75rem;
+}
+.caption-demo .toolbar { border-top: 1px solid var(--line); border-bottom: 0; padding: .75rem 1.25rem; gap: .75rem; }
+.caption-with { font-size: var(--fs-small); color: var(--muted); }
+
+/* A download button for a secondary file, the size of small text. */
+.button.compact { font-size: var(--fs-small); padding: .45rem 1rem; }
+
 
 .copyable { position: relative; }
 .copyable .snippet { padding-right: 4.5rem; }

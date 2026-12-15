@@ -365,6 +365,20 @@ function fontWatch(family, before) {
 	fit();
 })();
 
+// ---- Lisnoti Caption demonstration ----
+
+// A line of text with a footnote under it. The buttons set the footnote in Lisnoti Caption or
+// in Lisnoti, so that the two can be compared in place.
+(function captionDemo() {
+	const note = $('#caption-note');
+	if (!note) return;
+	const chips = $$('[data-caption-font]');
+	chips.forEach(c => c.addEventListener('click', () => {
+		press(chips, c);
+		note.classList.toggle('caption-font', c.dataset.captionFont === 'caption');
+	}));
+})();
+
 // ---- Equations ----
 
 window.addEventListener('DOMContentLoaded', function equations() {

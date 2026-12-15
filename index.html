@@ -30,7 +30,8 @@ try {
 <link rel="icon" type="image/svg+xml" href="/images/lisnoti-logo.svg">
 <link rel="stylesheet" href="/lisnoti.css">
 <link rel="stylesheet" href="/lisnoti-code.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261126b">
+<link rel="stylesheet" href="/lisnoti-caption.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261215f">
 </head>
 <body class="theme-lisnoti">
 
@@ -83,7 +84,7 @@ try {
 			<a class="button action" href="#get">Get Lisnoti</a>
 		</div>
 		<p class="small">
-			Version 2.011 · regular, italic, bold and bold italic ·
+			Version 2.012 · regular, italic, bold and bold italic ·
 			free under the <a href="https://openfontlicense.org/">SIL Open Font Licence</a>
 		</p>
 		<div class="other-font">
@@ -226,14 +227,16 @@ try {
 				<li>For upright integral signs in place of the default slanted ones, add <code>StylisticSet=2</code> to the first two <code>\setmathfont</code> lines, i.e. <code>\setmathfont{Lisnoti}[StylisticSet=2]</code> and <code>\setmathfont{Lisnoti Bold}[version=bold, StylisticSet=2]</code>.</li>
 			</ul>
 			<p class="small">
-				You can also simply install the fonts as in <a href="#install-it">item 1</a> of Get Lisnoti below. In that case use
+				You can also simply install the fonts as in <a href="#install-it">Get Lisnoti item 1</a> below. In that case use
 				<code>\setmainfont{Lisnoti}</code> and <code>\setsansfont{Lisnoti}</code> in place of
-				<code>\usepackage{lisnoti}</code>. Lisnoti Caption is then not used.
+				<code>\usepackage{lisnoti}</code>. If you want Lisnoti Caption for footnotes then you will need to
+				specify that, e.g. as <code>\newfontfamily\captionfont{Lisnoti Caption}[Ligatures=TeX]</code>
+				followed by <code>\AddToHook{cmd/footnotesize/after}{\captionfont}</code>.
 			</p>
 			<p class="small">
 				Lisnoti Caption is a version of Lisnoti for footnotes and other small text. Its strokes are a little
 				heavier and its letters a little wider and further apart, which means its weight looks consistent with
-				the larger text around it.
+				the larger text around it. You can try it out <a href="#lisnoti-caption">here</a>.
 			</p>
 			<p class="small">
 				See <a href="https://mirrors.ctan.org/fonts/lisnoti/lisnoti.pdf">lisnoti.pdf</a> for a specimen and more detail.
@@ -288,7 +291,7 @@ try {
 					<pre class="snippet"><code>body { font-family: Lisnoti, sans-serif; }</code></pre>
 					<button type="button" class="copy">Copy</button>
 				</div>
-				<p class="small">Pages fetch only the subsets they need: about 32&nbsp;KB per style for English text.</p>
+				<p class="small">Pages fetch only the subsets they need: about 57&nbsp;KB per style for English text.</p>
 			</article>
 			<article class="card">
 				<h3>3. Host it yourself</h3>
@@ -321,6 +324,70 @@ try {
 				</p>
 			</article>
 		</div>
+		<div class="caption-addon" id="lisnoti-caption">
+			<h3>Lisnoti Caption</h3>
+			<p class="small">
+				Lisnoti Caption is a version of Lisnoti for footnotes, captions and other small text.
+				Its strokes are a little heavier and its letters a little wider and further apart,
+				which matches the weight of the larger text and is, when small, easier to read.
+			</p>
+			<div class="caption-demo">
+				<div class="caption-page">
+					<p class="caption-main">This is full-size text set in Lisnoti<sup>1</sup>.</p>
+					<p class="caption-note caption-font" id="caption-note">
+						1. This is a footnote set at 70% of the font size. Try switching between Lisnoti
+						and Lisnoti Caption below to see the difference.
+					</p>
+				</div>
+				<div class="toolbar">
+					<span class="caption-with">Footnote in</span>
+					<div class="chips" role="group" aria-label="Font of the footnote">
+						<button type="button" class="chip" data-caption-font="caption" aria-pressed="true">Lisnoti Caption</button>
+						<button type="button" class="chip" data-caption-font="lisnoti" aria-pressed="false">Lisnoti</button>
+					</div>
+				</div>
+			</div>
+			<p class="small">You get Lisnoti Caption in the same four ways as Lisnoti:</p>
+			<div class="ways tips">
+				<article class="card">
+					<h3>1. Install it</h3>
+					<p>Download the four Lisnoti Caption fonts and install them as for Lisnoti.</p>
+					<p><a class="button action compact" href="https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCaption-ttf.zip">LisnotiCaption-ttf.zip</a></p>
+				</article>
+				<article class="card" id="using-lisnoti-caption-for-websites">
+					<h3>2. Link to lisnoti.com</h3>
+					<p>Add this line to each page’s <code>&lt;head&gt;</code>:</p>
+					<div class="copyable">
+						<pre class="snippet"><code>&lt;link rel="stylesheet" href="https://lisnoti.com/lisnoti-caption.css"&gt;</code></pre>
+						<button type="button" class="copy">Copy</button>
+					</div>
+					<p>and name the font for your small text, e.g.</p>
+					<div class="copyable">
+						<pre class="snippet"><code>small { font-family: 'Lisnoti Caption', sans-serif; }</code></pre>
+						<button type="button" class="copy">Copy</button>
+					</div>
+				</article>
+				<article class="card">
+					<h3>3. Host it yourself</h3>
+					<p>
+						Download <a href="https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCaption-woff2.zip">LisnotiCaption-woff2.zip</a>,
+						copy the folder into your site and link its <code>lisnoti-caption.css</code>.
+					</p>
+					<p>
+						For one file per style, use
+						<a href="https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCaption-woff2-monolithic.zip">LisnotiCaption-woff2-monolithic.zip</a>
+						and its <code>lisnoti-caption-monolithic.css</code>.
+					</p>
+				</article>
+				<article class="card">
+					<h3>4. LaTeX</h3>
+					<p>
+						The lisnoti package includes Lisnoti Caption, and <code>\usepackage{lisnoti}</code>
+						sets text smaller than 9.5 point in it.
+					</p>
+				</article>
+			</div>
+		</div>
 	</div>
 </section>
 
@@ -350,6 +417,6 @@ try {
 	</div>
 </footer>
 
-<script src="/assets/site.js?v=20261207a" defer></script>
+<script src="/assets/site.js?v=20261215b" defer></script>
 </body>
 </html>
